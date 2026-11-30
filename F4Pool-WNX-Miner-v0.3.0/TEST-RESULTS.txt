@@ -1,0 +1,11 @@
+F4Pool WINEX GPU Miner v0.3.0 - build verification
+PASS: Go 1.23.2 cross-compilation, Windows amd64, CGO_ENABLED=0.
+PASS: PE32+ x86-64 Windows console executable.
+PASS: Executable import table lists kernel32.dll only; OpenCL is loaded at runtime from the Windows system directory.
+PASS: Go CPU reference self-test, including real mainnet block #1.
+PASS: Four Go test groups: reference/fork target logic, scan overflow/self-test simulation, saved profiles, mocked Stratum protocol (fragmented messages, authorization, clean job invalidation, accepted block acknowledgement, stale share response).
+PASS: Clang OpenCL C 1.2 syntax validation.
+PASS: 1,472 host-executed OpenCL C digest comparisons against Python SHA-256, including long decimal nonces and fork-height input.
+PASS: Six host-executed scan target and capacity checks.
+PASS: go vet on Linux and Windows amd64 build targets.
+NOT RUN: Windows executable runtime, physical NVIDIA or AMD GPU tests, real pool connection, real post-fork mining. Hardware and Windows runtime not available in this environment. The startup self-tests must pass on each actual GPU before mining.
