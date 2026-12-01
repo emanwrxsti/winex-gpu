@@ -1,4 +1,4 @@
-# F4Pool WINEX GPU Miner
+[# F4Pool WINEX GPU Miner
 
 **Version 0.3.0 | Windows x64 | NVIDIA & AMD Radeon | OpenCL**
 
@@ -185,3 +185,4 @@ Bundled third-party Go license and patent notices are included in `licenses/`. A
 ---
 
 **F4Pool WINEX GPU Miner v0.3.0** — portable GPU mining for WINEX, built with Go and OpenCL.
+](https://github.com/emanwrxsti/winex-gpu/releases/tag/v0.3.1)
