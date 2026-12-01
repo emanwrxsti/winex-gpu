@@ -1,0 +1,17 @@
+F4Pool WINEX GPU Miner v0.3.1 Performance Edition - offline build verification
+
+PASS: Go 1.23.2 builds on Linux amd64 (cgo) and Windows amd64 (cross-compiled, no cgo).
+PASS: Windows PE32+ x86-64 console executable imports only kernel32.dll. OpenCL is loaded from the Windows system directory at runtime.
+PASS: Linux x86-64 ELF directly needs only libc.so.6, highest required glibc symbol version 2.34. Includes the unchanged generic OpenCL loader from v0.3.0.
+PASS: go test ./... and go vet ./...; Windows amd64 vet.
+PASS: Linux executable CPU self-test, including WINEX mainnet block #1.
+PASS: Clang OpenCL C 1.2 syntax validation of legacy and optimized kernels.
+PASS: 1,472 original host-executed OpenCL / Python reference digest comparisons and 6 scan/capacity checks.
+PASS: 5,457 optimized host-executed OpenCL / Python digest comparisons using actual Go-prepared job descriptors, all 48 supported tail offsets, decimal and signed Int64 boundaries.
+PASS: 432 optimized scan and capacity checks (complete expected result sets and capped output).
+PASS: Host prepared SHA-256 midstate cross-check with Go standard library, nonce start bounds, boundary rejection and batch clipping.
+PASS: Linux OpenCL bridge against two simulated CPU mock devices, mandatory GPU-style digest and scan self-tests, legacy mode, single-GPU selection and interactive menu exit.
+PASS: Saved profile and simulated Stratum tests, fork target selection, duplicate/out-of-range hit and overflow handling.
+
+NOT RUN: Real v0.3.1 NVIDIA/AMD/Intel hardware execution, Windows runtime, real pool mining, actual post-fork mining, hardware hashrate benchmarks. No vendor GPU platform is available on this build host. CPU execution tests arithmetic, not driver code generation or GPU performance. Benchmark and self-test on each GPU before using in production.
+The v0.3.0 RTX 5080 baseline (1.03 GH/s) was reported by the operator. The 2 GH/s target is a development goal, not a measured result.
